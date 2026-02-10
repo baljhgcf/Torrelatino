@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Serás mi San Valentín?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"> <!-- Pixel font alternativa gratuita -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFB6C1, #FFC0CB); /* Rosa pastel */
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255,182,193,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,192,203,0.3) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px); /* Flores/corazones simulados */
+            font-family: 'Press Start 2P', monospace;
+            color: white;
+            text-shadow: 2px 2px 0 black, -2px -2px 0 black, 2px -2px 0 black, -2px 2px 0 black; /* Bordes negros pixelados */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        #animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .fish {
+            position: absolute;
+            width: 120px; height: 80px; /* Grande pixel art */
+            background: linear-gradient(90deg, #4169E1, #1E90FF, #87CEEB); /* Azul betta */
+            border: 4px solid #000;
+            border-radius: 50% 20% 50% 20%;
+            animation: swim 5s linear forwards 5s;
+            image-rendering: pixelated;
+        }
+        .fish::before { content: ''; position: absolute; top: -20%; right: -10%; width: 40%; height: 40%; background: #87CEEB; border-radius: 50% 0; } /* Aleta */
+        .fish::after { content: ''; position: absolute; bottom: -10%; left: 20%; width: 30%; height: 20%; background: #4169E1; border-radius: 0 50%; } /* Cola */
+        .dog {
+            position: absolute;
+            width: 140px; height: 100px; /* Grande */
+            background: linear-gradient(#DAA520, #F4A460, #FFF8DC); /* Golden */
+            border: 4px solid #000;
+            border-radius: 50% 50% 30% 30%;
+            top: 40%;
+            animation: run 5s linear forwards 5s;
+            image-rendering: pixelated;
+        }
+        .dog::before { content: ''; position: absolute; top: -15%; left: 20%; width: 20%; height: 30%; background: #FF0000; border-radius: 50%; } /* Moño rojo */
+        .dog::after { content: ''; position: absolute; bottom: 10%; left: 60%; width: 25%; height: 15%; background: #8B4513; border-radius: 50%; } /* Patas */
+        @keyframes swim { from { right: -150px; top: 30%; } to { left: 100vw; } }
+        @keyframes run { from { right: -180px; } to { left: 100vw; } }
+        #balloon {
+            position: fixed;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 300px; height: 300px;
+            background: radial-gradient(circle at 30% 30%, #FF0000, #DC143C);
+            border: 6px solid #000;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; /* Corazón */
+            cursor: pointer;
+            animation: float 2s ease-in-out infinite 10s; /* Aparece después de animación */
+            opacity: 0;
+            z-index: 20;
+        }
+        #balloon.show { animation: appear 1s forwards 10s; }
+        @keyframes appear { to { opacity: 1; } }
+        @keyframes float { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -60%) scale(1.05); } }
+        #question, #message {
+            display: none;
+            text-align: center;
+            font-size: 24px;
+            z-index: 30;
+            position: fixed;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.5);
+            padding: 40px;
+            border-radius: 20px;
+            border: 4px solid #000;
+        }
+        button {
+            font-family: inherit;
+            font-size: 20px;
+            padding: 15px 30px;
+            margin: 10px;
+            border: 4px solid #000;
+            background: #FF69B4;
+            color: white;
+            text-shadow: 2px 2px 0 black;
+            cursor: pointer;
+            image-rendering: pixelated;
+        }
+        #no {
+            position: fixed;
+            transition: none;
+        }
+        #final-dog {
+            width: 120px; height: 100px;
+            background: linear-gradient(#DAA520, #F4A460);
+            border: 4px solid #000;
+            border-radius: 50% 50% 30% 30%;
+            margin: 20px auto;
+            position: relative;
+        }
+        #final-dog::before { content: '😊 📷'; position: absolute; top: -20%; left: 30%; font-size: 30px; } /* Gesto feliz con cámara */
+        #final-dog::after { content: ''; position: absolute; top: -10%; left: 20%; width: 20%; height: 25%; background: #FF0000; border-radius: 50%; } /* Moño */
+    </style>
+</head>
+<body>
+    <div id="animation"></div>
+    <div id="balloon"></div>
+    <div id="question">
+        <div>WOULD YOU BE MY VALENTINE?</div>
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+    <div id="message">
+        <div>¡Gracias por aceptar Xime, feliz San Valentín!</div>
+        <div>Y feliz aniversario princesa, te amo infinitamente</div>
+        <div id="final-dog"></div>
+    </div>
+
+    <script>
+        setTimeout(() => {
+            document.getElementById('animation').innerHTML = `
+                <div class="fish"></div>
+                <div class="dog"></div>
+            `;
+            document.getElementById('balloon').classList.add('show');
+        }, 5000);
+
+        document.getElementById('balloon').addEventListener('click', () => {
+            document.getElementById('balloon').style.display = 'none';
+            document.getElementById('question').style.display = 'block';
+            document.getElementById('no').style.position = 'fixed';
+        });
+
+        document.getElementById('no').addEventListener('mouseover', (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            e.currentTarget.style.transform = x < rect.width / 2 ? 'translateX(100px)' : 'translateX(-100px)';
+            e.currentTarget.style.top = `${Math.random() * 80 + 10}%`;
+        });
+
+        document.getElementById('yes').addEventListener('click', () => {
+            document.getElementById('question').style.display = 'none';
+            document.getElementById('message').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
